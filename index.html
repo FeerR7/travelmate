@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fde8f1">
+  <title>TravelMate</title>
+  <meta name="description" content="TravelMate, tu asistente inteligente de viajes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✈️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#inicio" class="brand"><span class="plane">✈</span> Travel<b>Mate</b></a>
+    <nav id="nav">
+      <a href="#inicio" data-i18n="nav_home">Inicio</a>
+      <a href="#rutas" data-i18n="nav_routes">Rutas</a>
+      <a href="#mapas" data-i18n="nav_maps">Mapas</a>
+      <a href="#idiomas" data-i18n="nav_lang">Idiomas</a>
+      <a href="#ayuda" data-i18n="nav_help">Ayuda</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio" class="page">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Travel<span>Mate</span></h1>
+          <p class="tagline" data-i18n="tagline">Tu asistente inteligente de viajes</p>
+          <p class="sub" data-i18n="sub">Descubre, planifica y explora el mundo con la mejor compañía.</p>
+          <a href="#rutas" class="btn big"><span>✈</span> <span data-i18n="start">Comenzar</span> ›</a>
+        </div>
+        <div class="hero-art">
+          <div class="circle"></div>
+          <span class="jet">✈️</span>
+          <div class="monuments">🗼 🗽 🏛️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RUTAS -->
+    <section id="rutas" class="page">
+      <h2 class="title"><span class="ico">📍</span><span><em data-i18n="nav_routes">Rutas</em><small data-i18n="routes_sub">Explora las mejores rutas de viaje.</small></span></h2>
+      <div class="grid" id="routes"></div>
+    </section>
+
+    <!-- MAPAS -->
+    <section id="mapas" class="page">
+      <h2 class="title"><span class="ico">📍</span><span><em data-i18n="nav_maps">Mapas</em><small data-i18n="maps_sub">Encuentra tu destino y explora el mundo.</small></span></h2>
+      <form class="search" id="searchForm">
+        <input id="q" type="search" placeholder="Buscar un destino..." data-i18n-ph="search_ph" autocomplete="off">
+        <button class="btn" data-i18n="search">Buscar</button>
+      </form>
+      <div class="map-wrap">
+        <div class="map" id="map"></div>
+        <aside class="popular">
+          <h3 data-i18n="popular">Destinos populares</h3>
+          <ul id="destList"></ul>
+        </aside>
+      </div>
+      <p class="note" id="mapNote" aria-live="polite"></p>
+    </section>
+
+    <!-- IDIOMAS -->
+    <section id="idiomas" class="page">
+      <h2 class="title"><span class="ico">🌐</span><span><em data-i18n="nav_lang">Idiomas</em><small data-i18n="lang_sub">Selecciona tu idioma preferido.</small></span></h2>
+      <div class="langs" id="langs"></div>
+      <div class="center"><button class="btn big" id="confirm">✔ <span data-i18n="confirm">Confirmar</span></button></div>
+    </section>
+
+    <!-- AYUDA -->
+    <section id="ayuda" class="page">
+      <h2 class="title"><span class="ico">🎧</span><span><em data-i18n="nav_help">Ayuda</em><small data-i18n="help_sub">¿Necesitas asistencia? Estamos aquí para ayudarte.</small></span></h2>
+      <ul class="help" id="helpList"></ul>
+      <div class="contact" id="contactCard">
+        <div class="flip-inner">
+          <div class="face front">
+            <span class="ico">🎧</span>
+            <div><strong data-i18n="doubt">¿Tienes alguna duda?</strong><br><small data-i18n="write">Escríbenos y te ayudaremos.</small></div>
+            <button class="btn" id="contactBtn" aria-expanded="false" data-i18n="contact_us">Contáctanos</button>
+          </div>
+          <div class="face back">
+            <h4 class="brandline">✈ Travel<b>Mate</b></h4>
+            <p class="follow" data-i18n="follow">Síguenos y escríbenos</p>
+            <ul class="social">
+              <li><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7.2h2.4l.4-2.8h-2.8V9.2c0-.8.3-1.4 1.4-1.4h1.5V5.3c-.3 0-1.1-.1-2.1-.1-2.2 0-3.7 1.3-3.7 3.8V11H8v2.8h2.5V21z"/></svg><span><strong>TravelMate</strong><small>Facebook</small></span></li>
+              <li><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg><span><strong>TravelMate</strong><small>Instagram</small></span></li>
+              <li><a href="https://wa.me/525501234567" target="_blank" rel="noopener"><svg class="soc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3L5.2 18.8l3.4-.9A6.8 6.8 0 1 0 12 5.2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path fill="#fff" d="M9.5 8.9c.2-.4.5-.4.8-.2l.8 1.3c.1.2.1.4-.1.6l-.4.4c.5.9 1.3 1.6 2.3 2.1l.5-.5c.2-.2.4-.2.6-.1l1.3.7c.2.1.3.4.1.7-.4.9-1.4 1.3-2.4 1-2.2-.6-4-2.4-4.6-4.6-.1-.6.1-1.1.5-1.4z"/></svg><span><strong>+52 55 0123 4567</strong><small>WhatsApp</small></span></a></li>
+            </ul>
+            <button class="btn alt" id="contactBackBtn"><span>‹</span> <span data-i18n="back">Volver</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
